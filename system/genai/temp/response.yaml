@@ -1,0 +1,208 @@
+"graphics": []
+"models":
+- "classname": |-
+    Customer
+  "code": "class Customer(Base):\n    __tablename__ = 'customer'\n    id = Column(Integer,\
+    \ primary_key=True)\n    name = Column(String)\n    credit_limit = Column(Decimal)\n\
+    \    balance = Column(Decimal)\n\n\n    \n    \n"
+  "description": |-
+    Table to store customer details.
+  "name": |-
+    Customer
+- "classname": |-
+    Order
+  "code": "class Order(Base):\n    __tablename__ = 'order'\n    id = Column(Integer,\
+    \ primary_key=True)\n    customer_id = Column(Integer, ForeignKey('customer.id'))\n\
+    \    notes = Column(String)\n    date_shipped = Column(DateTime, nullable=True)\n\
+    \    amount_total = Column(Decimal)\n\n\n    \n    \n"
+  "description": |-
+    Table to store order details.
+  "name": |-
+    Order
+- "classname": |-
+    Product
+  "code": "class Product(Base):\n    __tablename__ = 'product'\n    id = Column(Integer,\
+    \ primary_key=True)\n    name = Column(String)\n    unit_price = Column(Decimal)\n\
+    \n\n    \n    \n"
+  "description": |-
+    Table to store product details.
+  "name": |-
+    Product
+- "classname": |-
+    Item
+  "code": "class Item(Base):\n    __tablename__ = 'item'\n    id = Column(Integer,\
+    \ primary_key=True)\n    order_id = Column(Integer, ForeignKey('order.id'))\n\
+    \    product_id = Column(Integer, ForeignKey('product.id'))\n    quantity = Column(Integer)\n\
+    \    amount = Column(Decimal)\n\n\n    \n    \n"
+  "description": |-
+    Table to store item details linked to orders and products.
+  "name": |-
+    Item
+- "classname": |-
+    Vendor
+  "code": "class Vendor(Base):\n    __tablename__ = 'vendor'\n    id = Column(Integer,\
+    \ primary_key=True)\n    name = Column(String)\n\n\n\n    \n    "
+  "description": |-
+    Table for storing vendor details.
+  "name": |-
+    Vendor
+- "classname": |-
+    Supplier
+  "code": "class Supplier(Base):\n    __tablename__ = 'supplier'\n    id = Column(Integer,\
+    \ primary_key=True)\n    name = Column(String)\n\n\n\n    \n    "
+  "description": |-
+    Table for storing supplier details
+  "name": |-
+    Supplier
+- "classname": |-
+    Invoice
+  "code": "class Invoice(Base):\n    __tablename__ = 'invoice'\n    id = Column(Integer,\
+    \ primary_key=True)\n    order_id = Column(Integer, ForeignKey('order.id'))\n\
+    \    amount_due = Column(Decimal)\n\n\n\n    \n    "
+  "description": |-
+    Table to store invoice details linked to orders.
+  "name": |-
+    Invoice
+- "classname": |-
+    Warehouse
+  "code": "class Warehouse(Base):\n    __tablename__ = 'warehouse'\n    id = Column(Integer,\
+    \ primary_key=True)\n    location = Column(String)\n\n\n\n    \n    "
+  "description": |-
+    Table for storing warehouse details.
+  "name": |-
+    Warehouse
+- "classname": |-
+    Category
+  "code": "class Category(Base):\n    __tablename__ = 'category'\n    id = Column(Integer,\
+    \ primary_key=True)\n    name = Column(String)\n\n\n\n    \n    "
+  "description": |-
+    Table for storing product categories.
+  "name": |-
+    Category
+- "classname": |-
+    Payment
+  "code": "class Payment(Base):\n    __tablename__ = 'payment'\n    id = Column(Integer,\
+    \ primary_key=True)\n    order_id = Column(Integer, ForeignKey('order.id'))\n\
+    \    amount = Column(Decimal)\n\n\n\n    \n    "
+  "description": |-
+    Table to store payment details linked to orders.
+  "name": |-
+    Payment
+- "classname": |-
+    Shipment
+  "code": "class Shipment(Base):\n    __tablename__ = 'shipment'\n    id = Column(Integer,\
+    \ primary_key=True)\n    order_id = Column(Integer, ForeignKey('order.id'))\n\
+    \    date_shipped = Column(DateTime, nullable=True)\n\n\n\n    \n    "
+  "description": |-
+    Table for storing shipment details.
+  "name": |-
+    Shipment
+- "classname": |-
+    Cart
+  "code": "class Cart(Base):\n    __tablename__ = 'cart'\n    id = Column(Integer,\
+    \ primary_key=True)\n    customer_id = Column(Integer, ForeignKey('customer.id'))\n\
+    \    total_value = Column(Decimal)\n\n\n\n    \n    "
+  "description": |-
+    Table for storing customer cart details.
+  "name": |-
+    Cart
+"name": |-
+  CustomerOrders
+"rules":
+- "code": |-
+    Rule.constraint(validate=Customer, as_condition=lambda row: row.balance < row.credit_limit, error_msg="balance ({row.balance}) exceeds credit ({row.credit_limit})")
+  "description": |-
+    Customer balance must be within the credit limit assigned
+  "entity": |-
+    Customer
+  "name": |-
+    Customer's balance must not exceed credit limit
+  "use_case": |-
+    Check Credit
+- "code": |-
+    Rule.sum(derive=Customer.balance, as_sum_of=Order.amount_total, where=lambda row: row.date_shipped is None)
+  "description": |-
+    Calculate customer's balance based on pending orders
+  "entity": |-
+    Customer
+  "name": |-
+    Calculate Customer's balance from non-shipped orders
+  "use_case": |-
+    Check Credit
+- "code": |-
+    Rule.sum(derive=Order.amount_total, as_sum_of=Item.amount)
+  "description": |-
+    Sum of item amounts for each order
+  "entity": |-
+    Order
+  "name": |-
+    Calculate Order's total amount
+  "use_case": |-
+    Check Credit
+- "code": |-
+    Rule.formula(derive=Item.amount, as_expression=lambda row: row.quantity * row.unit_price)
+  "description": |-
+    Calculate item amount based on quantity and unit price
+  "entity": |-
+    Item
+  "name": |-
+    Calculate Item amount
+  "use_case": |-
+    Check Credit
+- "code": |-
+    Rule.copy(derive=Item.unit_price, from_parent=Product.unit_price)
+  "description": |-
+    Copy unit price of the item from the associated product
+  "entity": |-
+    Item
+  "name": |-
+    Copy Item's unit price from Product's unit price
+  "use_case": |-
+    Check Credit
+"test_data": |-
+  order_1 = date(2024, 1, 20)
+  order_2 = date(2024, 1, 30)
+  order_3 = date(2023, 12, 25)
+  order_4 = date(2024, 2, 10)
+"test_data_rows":
+- "code": |-
+    customer_1 = Customer(id=1, name="John Doe", credit_limit=Decimal("5000.00"), balance=Decimal("0.00"))
+  "test_data_row_variable": |-
+    customer_1
+- "code": |-
+    customer_2 = Customer(id=2, name="Jane Smith", credit_limit=Decimal("3000.00"), balance=Decimal("0.00"))
+  "test_data_row_variable": |-
+    customer_2
+- "code": |-
+    order_1 = Order(id=1, customer_id=1, notes="Order notes", date_shipped=order_1, amount_total=Decimal("0.00"))
+  "test_data_row_variable": |-
+    order_1
+- "code": |-
+    order_2 = Order(id=2, customer_id=2, notes="Urgent order", date_shipped=None, amount_total=Decimal("0.00"))
+  "test_data_row_variable": |-
+    order_2
+- "code": |-
+    item_1 = Item(id=1, order_id=1, product_id=1, quantity=10, amount=Decimal("0.00"))
+  "test_data_row_variable": |-
+    item_1
+- "code": |-
+    item_2 = Item(id=2, order_id=1, product_id=2, quantity=5, amount=Decimal("0.00"))
+  "test_data_row_variable": |-
+    item_2
+- "code": |-
+    product_1 = Product(id=1, name="Gadget", unit_price=Decimal("100.00"))
+  "test_data_row_variable": |-
+    product_1
+- "code": |-
+    product_2 = Product(id=2, name="Widget", unit_price=Decimal("500.00"))
+  "test_data_row_variable": |-
+    product_2
+"test_data_sqlite": |-
+  INSERT INTO customer (id, name, credit_limit, balance) VALUES (1, 'John Doe', 5000.00, 0.00);
+  INSERT INTO customer (id, name, credit_limit, balance) VALUES (2, 'Jane Smith', 3000.00, 0.00);
+  INSERT INTO order (id, customer_id, notes, date_shipped, amount_total) VALUES (1, 1, 'Order notes', '2024-01-20', 0.00);
+  INSERT INTO order (id, customer_id, notes, date_shipped, amount_total) VALUES (2, 2, 'Urgent order', NULL, 0.00);
+  INSERT INTO item (id, order_id, product_id, quantity, amount) VALUES (1, 1, 1, 10, 0.00);
+  INSERT INTO item (id, order_id, product_id, quantity, amount) VALUES (2, 1, 2, 5, 0.00);
+  INSERT INTO product (id, name, unit_price) VALUES (1, 'Gadget', 100.00);
+  INSERT INTO product (id, name, unit_price) VALUES (2, 'Widget', 500.00);

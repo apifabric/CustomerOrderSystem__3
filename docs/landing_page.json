@@ -1,0 +1,106 @@
+{
+    "name": "OrderWise",
+    "logo": {
+        "Type": "Logo",
+        "name": "OrderWise Logo",
+        "description": "The official logo of OrderWise, representing a system for managing customers, orders, items, and products."
+    },
+    "sections": [
+        {
+            "title": "Welcome to OrderWise",
+            "subtitle": "Simplify Your Business Process",
+            "name": "hero_section",
+            "label": "Home",
+            "content": "OrderWise puts you in control of your business with an intuitive system to manage customers, orders, items, and products all in one place. Experience efficiency like never before. ",
+            "order": 1,
+            "Type": "Hero",
+            "images": [
+                {
+                    "Type": "Hero",
+                    "name": "Main Banner",
+                    "description": "A vibrant hero image illustrating business efficiency."
+                }
+            ]
+        },
+        {
+            "title": "About OrderWise",
+            "subtitle": "Our Mission",
+            "name": "about_section",
+            "label": "About",
+            "content": "At OrderWise, our mission is to empower businesses by streamlining management processes for customers, orders, and product inventories. With user-friendly interfaces and customized solutions, OrderWise ensures that businesses of all sizes can operate smoothly and efficiently.",
+            "order": 2,
+            "Type": "About",
+            "images": [
+                {
+                    "Type": "Background",
+                    "name": "About Us Image",
+                    "description": "An illustrative image signifying the mission and values of OrderWise."
+                }
+            ]
+        },
+        {
+            "title": "Our Services",
+            "subtitle": "",
+            "name": "services_section",
+            "label": "Services",
+            "content": "**Customer Management:** Track customer interactions with ease and build stronger relationships.\n\n**Order Processing:** Manage orders efficiently with real-time updates and detailed analytics.\n\n**Product Inventory:** Keep your inventory well-organized and up-to-date to avoid stockout scenarios.\n\n**Custom Notes Field:** Enhance your orders with a notes field for extra details or special instructions.\n",
+            "order": 3,
+            "Type": "Services",
+            "images": [
+                {
+                    "Type": "Infographic",
+                    "name": "Services Overview",
+                    "description": "An infographic summarizing the services provided by OrderWise."
+                }
+            ]
+        },
+        {
+            "title": "Why Choose Us?",
+            "subtitle": "Hear From Our Clients",
+            "name": "testimonials_section",
+            "label": "Testimonials",
+            "content": "\"OrderWise has transformed how we handle customer orders, creating a seamless experience for us and our clients.\" \u2014 **Alex J., Retail Manager**\n\n\"The ease of managing products and orders from one system has saved us both time and resources.\" \u2014 **Emily P., Warehouse Supervisor**\n",
+            "order": 4,
+            "Type": "Testimonials",
+            "images": [
+                {
+                    "Type": "Testimonial",
+                    "name": "Client Testimonial Images",
+                    "description": "Photos of satisfied customers who have benefited from OrderWise."
+                }
+            ]
+        },
+        {
+            "title": "Photo Gallery",
+            "subtitle": "OrderWise In Action",
+            "name": "gallery_section",
+            "label": "Gallery",
+            "content": "Discover how OrderWise is making a difference across industries. Explore our gallery of satisfied clients and perfectly managed inventories.",
+            "order": 5,
+            "Type": "Gallery",
+            "images": [
+                {
+                    "Type": "Gallery",
+                    "name": "Image Collection",
+                    "description": "A showcase of businesses utilizing the OrderWise system."
+                }
+            ]
+        },
+        {
+            "title": "Get in Touch",
+            "subtitle": "Contact OrderWise Today",
+            "name": "contact_section",
+            "label": "Contact",
+            "content": "Whether you have questions, need support, or want to discuss a tailored solution for your business, our team is here to help!\n\n**Email:** support@orderwise.com  \n**Phone:** +1 234 567 890  \n\nFill out the form below or use the contact details provided to reach us directly.",
+            "order": 6,
+            "Type": "Contact",
+            "images": [
+                {
+                    "Type": "Map",
+                    "name": "Contact Location Map",
+                    "description": "A map showing the office location of OrderWise."
+                }
+            ]
+        }
+    ]
+}
